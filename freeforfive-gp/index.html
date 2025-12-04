@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>FreeforFive Redirect</title>
+    <script>
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const uid =
+          params.get("u") ||
+          params.get("uid") ||
+          params.get("shareableUid");
+
+        if (!uid) return;
+
+        const appUrl =
+          "freeforfive://contacts?shareableUid=" +
+          encodeURIComponent(uid);
+
+        // Try opening the app immediately
+        window.location.href = appUrl;
+
+        // Show fallback link if auto-open doesn't work
+        setTimeout(() => {
+          document.body.innerHTML =
+            "<h1>FreeforFive</h1>" +
+            "<p>If the app didn't open, tap below:</p>" +
+            `<p><a href="${appUrl}">Open FreeforFive</a></p>`;
+        }, 1200);
+      })();
+    </script>
+  </head>
+  <body>
+    Redirecting…
+  </body>
+</html>
+
